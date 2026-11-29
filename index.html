@@ -39,10 +39,9 @@ ul{margin:0;padding-left:20px}li{padding:4px 0}
 .rec{margin:8px 0 4px;font-size:.92rem;color:#333}
 .rec .h{font-style:italic;margin-top:8px}.rec div{padding:1px 0}
 .lab{margin:22px 0 10px;font-size:.8rem;font-weight:normal;text-transform:uppercase;letter-spacing:1.5px;color:#666;border-bottom:1px solid #ddd;padding-bottom:4px}
-.cats{display:flex;flex-wrap:wrap;gap:8px}
-.cat{background:none;border:1px solid #222;border-radius:999px;padding:6px 13px;font:inherit;font-size:.95rem;cursor:pointer;color:#222}
-.cat:hover{background:#222;color:#fdfcf9}.cat:hover .n{color:#ccc}
-.cat .n,.catnav .n{color:#999;font-size:.85rem}
+.cats{columns:2;column-gap:24px}
+.cat{display:block;background:none;border:0;padding:3px 0;font:inherit;cursor:pointer;text-decoration:underline;color:#222;text-align:left}
+.cat .n,.catnav .n{text-decoration:none;display:inline-block;color:#999;font-size:.85rem}
 .catnav{display:block;padding:7px 16px;text-decoration:none;color:#222}
 .catnav:hover{text-decoration:underline}
 .by{font-size:.85rem;color:#777}
@@ -74,9 +73,9 @@ m.innerHTML=`<button class="back" onclick="home()">← back to everyone</button>
 cats(n).map(([k,l])=>`<section id="c-${slug(k)}"><h3>${k}</h3><ul>${l.map(i=>{const o=i.who.filter(w=>w!==n);return `<li><span class="${k==='Words of Wisdom'?'wis':''}">${linked(i)}</span>${o.length?`<span class="also"> — also  ${o.map(w=>`<b onclick="go('${esc(w)}')">${esc(w)}</b>`).join(', ')}</span>`:''}${i.extra.length?recipe(i.extra):''}</li>`}).join('')}</ul></section>`).join('');
 if(c){const s=document.getElementById('c-'+slug(c));s.scrollIntoView({behavior:'smooth'});0}else window.scrollTo(0,0)}
 const byCat=c=>DATA.filter(i=>i.cat===c);
-document.getElementById('catlist').innerHTML=ORDER.map(c=>`<a class="catnav" href="#" onclick="goCat('${c}');return false">${ICON[c]} ${c} <span class="n">(${byCat(c).length})</span></a>`).join('');
+document.getElementById('catlist').innerHTML=ORDER.map(c=>`<a class="catnav" href="#" onclick="goCat('${c}');return false">${c} <span class="n">(${byCat(c).length})</span></a>`).join('');
 function goCat(c){toggle(false);const l=byCat(c);
-document.getElementById('main').innerHTML=`<button class="back" onclick="home()">← back to everyone</button><div class="who">${ICON[c]} ${c}</div><p class="count">${l.length} pick${l.length>1?'s':''}</p><ul>${l.map(i=>`<li><span class="${c==='Words of Wisdom'?'wis':''}">${linked(i)}</span> <span class="by">— ${i.who.map(w=>`<b onclick="go('${esc(w)}')">${esc(w)}</b>`).join(', ')}</span>${i.extra.length?recipe(i.extra):''}</li>`).join('')}</ul>`;window.scrollTo(0,0)}
-function home(){toggle(false);document.getElementById('main').innerHTML=`<div class="hero"><h2>The Razzle Dazzlin' Summer List</h2><p>What everyone's been reading, listening to, watching and cooking. Pick a category or a name.</p><h3 class="lab">By category</h3><div class="cats">${ORDER.map(c=>`<button class="cat" onclick="goCat('${c}')">${ICON[c]} ${c} <span class="n">${byCat(c).length}</span></button>`).join('')}</div><h3 class="lab">By person</h3><div class="grid">${names.map(n=>`<button class="chip" onclick="go('${esc(n)}')">${esc(n)}</button>`).join('')}</div></div>`;window.scrollTo(0,0)}
+document.getElementById('main').innerHTML=`<button class="back" onclick="home()">← back to everyone</button><div class="who">${c}</div><p class="count">${l.length} pick${l.length>1?'s':''}</p><ul>${l.map(i=>`<li><span class="${c==='Words of Wisdom'?'wis':''}">${linked(i)}</span> <span class="by">— ${i.who.map(w=>`<b onclick="go('${esc(w)}')">${esc(w)}</b>`).join(', ')}</span>${i.extra.length?recipe(i.extra):''}</li>`).join('')}</ul>`;window.scrollTo(0,0)}
+function home(){toggle(false);document.getElementById('main').innerHTML=`<div class="hero"><h2>The Razzle Dazzlin' Summer List</h2><p>What everyone's been reading, listening to, watching and cooking. Pick a category or a name.</p><h3 class="lab">By category</h3><div class="cats">${ORDER.map(c=>`<button class="cat" onclick="goCat('${c}')">${c} <span class="n">(${byCat(c).length})</span></button>`).join('')}</div><h3 class="lab">By person</h3><div class="grid">${names.map(n=>`<button class="chip" onclick="go('${esc(n)}')">${esc(n)}</button>`).join('')}</div></div>`;window.scrollTo(0,0)}
 home();
 </script></body></html>
